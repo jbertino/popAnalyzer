@@ -1,0 +1,75 @@
+# popAnalyzer detector configuration
+#
+# Every tunable parameter lives here. The detector reads this at runtime.
+# When tuning, edit values here and re-run the detector + calibration.
+# See TUNING.md for symptom → parameter mapping.
+
+preprocessing:
+  # High-pass filter removes low-frequency content (breathing, voice
+  # fundamentals, footsteps, room rumble). Pops survive because they are
+  # broadband; sustained low/mid sounds are crushed.
+  #
+  # Lower cutoff → more recall but more voice to reject later.
+  # Higher cutoff → cleaner separation but may miss dull/thuddy pops.
+  highpass_cutoff_hz: 2000
+  highpass_order: 4
+
+detection:
+  # Frame analysis. Pops are short (~5-50ms) so we need fine time resolution.
+  # Rarely needs tuning.
+  frame_size_ms: 5
+  hop_size_ms: 2
+
+  # Adaptive noise floor — rolling low-percentile of energy over a long
+  # window. Each frame's threshold is noise_floor * threshold_factor.
+  # Adapts to changing room conditions (HVAC cycling, wind, etc.).
+  noise_floor_window_s: 3.0
+  noise_floor_percentile: 20
+
+  # How many times above the local noise floor a frame must be to count
+  # as a candidate onset. Most important tuning knob for sensitivity.
+  threshold_factor: 8.0
+
+  # Adjacent candidates within this distance are merged into one event
+  # (refractory period). Set near the minimum gap between distinct pops
+  # you want to count separately.
+  min_event_gap_ms: 30
+
+  # An event's attack time is from the onset crossing baseline to the peak.
+  # Real pops have very fast attacks (~1-3 ms). Voice plosives and movement
+  # onsets are slower. Reject candidates with attack longer than this.
+  max_attack_ms: 8
+
+  # Total event duration. Pops are brief. Sustained sounds (coughs, sighs,
+  # vocalizations, motor hums) are longer.
+  min_duration_ms: 2
+  max_duration_ms: 150
+
+  # Spectral flatness measures how broadband (vs tonal) the event is.
+  # Pure tones: ~0.05. Voice: ~0.10-0.25. White noise: ~1.0. Pops: ~0.25-0.7.
+  # Raise to strictly reject voice; lower to accept more resonant pops.
+  min_spectral_flatness: 0.20
+
+  # After high-pass, voice still has more energy in 500-2000 Hz than in
+  # 2000-15000 Hz. Pops have the opposite. Ratio = (high+vhigh) / mid.
+  # Raise to strictly reject voice; lower to accept thuddier pops.
+  min_broadband_ratio: 1.0
+
+io:
+  # Audio is read in chunks to keep memory bounded for 6-hour files.
+  # Overlap ensures the rolling noise floor has context near chunk
+  # boundaries. Rarely needs tuning.
+  chunk_seconds: 600
+  overlap_seconds: 2
+
+  # Where to write outputs while calibrating. Path is relative to project
+  # root unless absolute. Will move once detector is locked in.
+  database_path: "test_outputs/pops.db"
+  labels_dir: "test_outputs"
+  diagnostic_dir: "test_outputs"
+
+recording:
+  # Assumed start hour for night_YYYY-MM-DD.wav files. The detector uses
+  # this to convert file_offset_sec to a wall-clock time string. If you
+  # change the night-trim window in combine_nights.py, change this too.
+  start_hour: 23
