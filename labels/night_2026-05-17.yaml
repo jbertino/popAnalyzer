@@ -1,0 +1,49 @@
+night: "2026-05-17"
+audio_file: "night_2026-05-17.wav"
+notes: |
+  Synthetic test data for verifying the detector and calibration tool.
+
+intervals:
+  - kind: pop_window
+    start: "0:00:02.5"
+    end: "0:00:03.5"
+    description: "single pop @ 3s"
+    expected_min: 1
+
+  - kind: pop_window
+    start: "0:00:06.9"
+    end: "0:00:07.3"
+    description: "multi-pop burst (3 pops in 150ms)"
+    expected_min: 2
+    is_multipop: true
+
+  - kind: pop_window
+    start: "0:00:12.0"
+    end: "0:00:13.0"
+    description: "single pop @ 12.5s"
+    expected_min: 1
+
+  - kind: not_pop
+    subkind: snoring
+    start: "0:00:15"
+    end: "0:00:22"
+    description: "synthetic snoring (should be silent in high-band)"
+
+  - kind: not_pop
+    subkind: talking
+    start: "0:00:28"
+    end: "0:00:33"
+    description: "synthetic talking"
+
+  - kind: pop_window
+    start: "0:00:39.9"
+    end: "0:00:40.5"
+    description: "two quiet pops"
+    expected_min: 1
+    loudness_hint: quiet
+
+  - kind: pop_window
+    start: "0:00:49.5"
+    end: "0:00:50.5"
+    description: "single pop @ 50s"
+    expected_min: 1

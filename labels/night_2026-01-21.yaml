@@ -1,0 +1,49 @@
+# Ground truth labels for night of 2026-01-21
+#
+# See night_2026-01-14.yaml for format documentation.
+
+night: "2026-01-21"
+audio_file: "night_2026-01-21.wav"
+notes: |
+  User noted that they both woke up during this recording and there was
+  some talking — this should NOT be flagged as pops. The exact talking
+  time range is not yet labeled. Add it below when known so the calibration
+  can verify voice rejection.
+
+  As with all labeled nights, the pop_window entries are examples, not
+  an exhaustive count.
+
+intervals:
+  - kind: pop_window
+    start: "0:58:05"
+    end: "0:58:51"
+    description: "1 loud and 2 quiet pops"
+    expected_min: 1
+    loudness_hint: mixed
+
+  - kind: pop_window
+    start: "1:38:24"
+    end: "1:38:32"
+    description: "2 pops"
+    expected_min: 1
+
+  - kind: pop_window
+    start: "4:49:24"
+    end: "4:49:27"
+    description: "multi-pop (rapid burst of distinct pops within seconds)"
+    expected_min: 2     # a real multi-pop should produce multiple detections
+    is_multipop: true
+
+  - kind: pop_window
+    start: "5:46:50"
+    end: "5:46:54"
+    description: "2 quiet pops"
+    expected_min: 1
+    loudness_hint: quiet
+
+  # TODO: add the talking time range when known. Example template:
+  # - kind: not_pop
+  #   subkind: talking
+  #   start: "?:??:??"
+  #   end: "?:??:??"
+  #   description: "we both woke up and were talking"
