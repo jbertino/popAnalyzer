@@ -1,0 +1,66 @@
+# Ground truth labels for night of 2026-01-14
+#
+# Format:
+#   intervals: list of objects with
+#     kind:       "pop_window" | "not_pop"
+#     start, end: H:MM:SS or MM:SS strings (offset from start of recording)
+#     description: free text
+#     # For pop_window:
+#     expected_min: minimum detections expected inside (default 1)
+#     loudness_hint: optional, just for human notes
+#     is_multipop: optional, true if this is a rapid burst
+#     # For not_pop:
+#     subkind: e.g. sleep_sounds, bathroom_trip, talking, movement
+#
+# IMPORTANT:
+# - These windows are SEARCH RANGES, not exact pop times. Detector is
+#   considered correct if at least one detection falls anywhere inside a
+#   pop_window.
+# - Counts in descriptions are minimums, not exact. The user did NOT label
+#   every pop in these recordings.
+
+night: "2026-01-14"
+audio_file: "night_2026-01-14.wav"
+notes: |
+  First labeled night. Mostly quiet. User explicitly noted these examples
+  but did not exhaustively label every pop.
+
+intervals:
+  - kind: not_pop
+    subkind: sleep_sounds
+    start: "0:18:24"
+    end: "0:18:30"
+    description: "sleep sounds"
+
+  - kind: not_pop
+    subkind: sleep_sounds
+    start: "0:18:53"
+    end: "0:18:55"
+    description: "sleep sounds"
+
+  - kind: not_pop
+    subkind: sleep_sounds
+    start: "0:39:32"
+    end: "0:39:47"
+    description: "sleep sounds"
+
+  - kind: not_pop
+    subkind: bathroom_trip
+    start: "1:05:04"
+    end: "1:08:04"
+    description: "someone got up to pee, this takes a while (end is estimated)"
+
+  - kind: pop_window
+    start: "4:05:11"
+    end: "4:06:03"
+    description: "2 pops"
+    expected_min: 1
+    # The two pops span 52 seconds — likely not a true multi-pop, just
+    # two separate pops close enough in time the user noted them together.
+
+  - kind: pop_window
+    start: "4:30:36"
+    end: "4:30:39"
+    description: "2 quiet pops"
+    expected_min: 1
+    loudness_hint: quiet

@@ -1,5 +1,9 @@
 # popAnalyzer
 
+> **Starting a new session? Read [NEXT_STEPS.md](NEXT_STEPS.md) first.** It tells
+> you (or an AI assistant) exactly where the project is and what to do next without
+> needing to re-derive context.
+
 Detect, count, and analyze popping noises in overnight audio recordings of an
 attic/ceiling/walls. Built for the Sony ICD-UX570 voice recorder workflow.
 
